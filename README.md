@@ -1,59 +1,32 @@
-# The Formal Guest
+# The Tablecloth Alibi
 
 [![make.fun · u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 [![rank](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/qingwaUU/formal-guest-dog-dec23/rank.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 [![reward](https://make.fun/badge/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d/qingwaUU/formal-guest-dog-dec23/reward.svg)](https://make.fun/bounty/u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-caught-red-pawed-the-guilty-dog-christmas-a75b797d)
 
-A dog sits bolt upright at a wrecked Christmas dinner table, doing its
-very best impression of a formal dinner guest who has just sat down.
+The dog has the corner of the Christmas tablecloth clamped in its
+teeth and is pulling the whole dinner toward the floor.
 
-The performance is almost perfect: white napkin bib tucked in, paws
-folded politely on the table edge, ears slightly back, wide innocent
-eyes glancing sideways — anywhere but at you — over a stiff little
-smile. The plate in front of it is spotless and empty. Not a crumb.
+The turkey platter is tilted and sliding, peas and carrots are
+spilling off its low edge, the mashed-potato bowl is tipping over,
+plates are already on the move, and the floor below is littered with
+what has landed: a broken plate, cranberry sauce, scattered peas and
+one bread roll. The diagonal tablecloth runs straight from the dog's
+teeth to the sliding turkey, so the cause and the effect read in a
+single glance.
 
-The evidence, however, is everywhere. The gravy has formed a glossy
-bowtie on the bib *and* a perfectly centred moustache. The turkey is a
-picked-clean carcass on its platter. The gravy boat lies toppled,
-still pouring. Peas, carrots and cranberries are scattered across the
-cloth, pawprints in spilled sauce trail straight to the guest of
-honour, and there is a drumstick hidden behind one ear, for later.
+And the dog? Huge wide eyes rolled upward, brows raised as high as
+they go, one paw lifted in a shrug, tail wagging — and a speech
+bubble delivering the alibi: **"I WAS JUST STRAIGHTENING IT."**
 
 ## Why this angle
 
-The obvious lane for "guilty pet at Christmas" is the cat-blame gag —
-the dog pointing a paw at an unbothered cat. That joke is saturated,
-and it needs two characters to land. This entry takes the opposite
-route: no cat, no accusation, just one dog whose table manners are
-*too* good. The comedy is the contrast between the formal posture —
-bib, folded paws, sideways innocent stare — and the total destruction
-around it, with the gravy bowtie and moustache as the single readable
-punchline: the dog didn't just eat the dinner, it dressed up in it.
-
-## The evidence, itemised
-
-For the prosecution:
-
-- **The gravy bowtie and moustache** — glossy, symmetrical, perfectly
-  centred. Nobody gets gravy on themselves *that* neatly by accident;
-  this is formal wear.
-- **The spotless plate** — empty, clean, not a crumb, positioned dead
-  centre like an alibi.
-- **The turkey** — a picked-clean carcass on its platter, ribcage
-  bare, drumstick bones and a pulled wishbone discarded beside it.
-- **The gravy boat** — toppled on its side, still pouring into a
-  spreading spill.
-- **The vegetables** — peas, carrots, cranberries and one principled
-  sprout scattered across the cloth. The sprout, notably, is uneaten.
-- **The pawprints** — a trail in spilled sauce across the tablecloth,
-  leading directly to the guest of honour.
-- **The drumstick behind the ear** — saved for later. The defence has
-  no comment.
-
-And for the defence: a tucked-in napkin bib, paws folded on the table
-edge, ears slightly back, and the widest, most innocent sideways stare
-ever committed to a Christmas table. No cat was blamed in the making
-of this image, and there is no caption — the posture says it all.
+The saturated lanes for this brief are blaming the cat, the halo, the
+"gravy on the face" props and the guarding-the-turkey pose. This
+entry is one joke instead of stacked props: the dog is caught in the
+act, physically causing the disaster, while its face and its caption
+both insist it was helping. The humour is the gap between the teeth
+in the tablecloth and the innocence of the explanation.
 
 ## Run
 

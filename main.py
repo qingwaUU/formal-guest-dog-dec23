@@ -1,39 +1,27 @@
-"""The Formal Guest.
+"""The Tablecloth Alibi.
 
-A dog sits upright like a formal dinner guest at a wrecked Christmas
-table: napkin bib tucked in, a glossy gravy bowtie and a perfectly
-centred gravy moustache, a spotless empty plate, and the evidence
-scattered all around it.
+One joke, told big: the dog has the corner of the Christmas
+tablecloth clamped in its teeth and is pulling the whole dinner
+toward the floor -- turkey platter sliding, bowls tipping, peas
+airborne -- while wearing its widest, most innocent face and
+explaining, in a speech bubble, that it was just straightening it.
 
-Pure Python standard library only.  The picture is drawn procedurally
-with flat shapes (scanline span fills, so it stays fast) and encoded
-as a PNG by hand.
+Pure Python standard library only.  The picture is drawn
+procedurally with flat shapes (scanline span fills) and encoded as
+a PNG by hand, so it runs in a bare ``python3`` with no Pillow.
 
 Composition notes
 -----------------
-Expression first: the head takes up most of the frame, the eyes are
-oversized with the pupils slid sideways, and the two glossy gravy
-shapes -- moustache and bowtie -- are kept symmetrical and dead
-centre so the punchline reads at thumbnail size.  Everything else is
-evidence arranged around that still, polite centre: the spotless
-empty plate in the foreground, the picked-clean carcass to one side,
-the toppled gravy boat to the other, scattered vegetables, a trail
-of pawprints in spilled sauce, and a drumstick stashed behind one
-ear for later.  There is deliberately no cat and no caption: the
-joke is that the manners are perfect and the table is not.
+The diagonal tablecloth is the story: it runs from the dog's teeth
+up to the sliding turkey, so cause and effect read in one glance.
+The head is huge, eyes wide and rolled upward, brows raised; the
+only caption is the alibi, which is the punchline.  Everything
+else -- tipped bowls, spilling peas, a falling candle -- is the
+same single disaster, not separate props.
 
-Rendering notes
----------------
-Only ``math``, ``os``, ``struct`` and ``zlib`` are imported -- no
-Pillow, so the script runs in a bare ``python3``.  Every primitive
-(ellipse, rotated ellipse, polygon, thick line, arc) fills horizontal
-spans with slice assignment, which keeps a full 1024x1024 render
-well under a second without supersampling.  The PNG encoder writes a
-single zlib-compressed IDAT with filter-0 scanlines.
-
-Output goes to ``/output/entry.png`` when that directory is writable
-(the scoring environment) and always to ``output/entry.png`` beside
-the script, so running it in the repo just works.  Size limits
+Output goes to ``/output/entry.png`` when that directory is
+writable (the scoring environment) and always to
+``output/entry.png`` beside the script.  Size limits
 (<= 1024x1024, <= 1 MiB) are asserted before anything is written.
 """
 
@@ -144,315 +132,300 @@ def arc(cx, cy, rx, ry, start_deg, end_deg, width, colour):
 
 # ---------------------------------------------------------------- palette
 
-WALL_TOP = (24, 66, 50)
-WALL_BOT = (35, 92, 66)
+WALL_TOP = (26, 70, 52)
+WALL_BOT = (38, 96, 68)
+FLOOR = (122, 82, 50)
+FLOOR_DK = (102, 66, 40)
 TREE = (17, 52, 38)
 TREE_LT = (28, 78, 55)
-GARLAND = (34, 105, 63)
 GOLD = (232, 178, 74)
 RED = (190, 44, 44)
-CREAM = (250, 243, 226)
-CLOTH = (246, 238, 220)
-CLOTH_SH = (226, 212, 186)
-RUNNER = (168, 38, 42)
-DOG = (214, 156, 92)
+CLOTH = (248, 240, 222)
+CLOTH_SH = (224, 208, 180)
+CHECK = (198, 52, 52)
+WOOD = (92, 58, 34)
+WOOD_DK = (70, 42, 26)
+DOG = (216, 158, 94)
+DOG_LT = (230, 176, 112)
 DOG_DK = (166, 106, 56)
-EAR = (122, 72, 38)
-MUZZLE = (244, 219, 180)
+EAR = (120, 70, 38)
+MUZZLE = (246, 222, 184)
 NOSE = (52, 34, 30)
-GRAVY = (107, 52, 18)
-GRAVY_LT = (152, 84, 34)
-BONE = (240, 231, 210)
 PLATE = (255, 253, 248)
-PLATE_SH = (206, 208, 204)
+PLATE_SH = (202, 204, 200)
+TURKEY = (168, 102, 52)
+TURKEY_LT = (198, 132, 72)
+TURKEY_DK = (132, 76, 38)
+BONE = (242, 233, 212)
 PEA = (86, 158, 62)
 CARROT = (232, 118, 36)
 CRAN = (176, 30, 48)
+MASH = (252, 246, 228)
 WHITE = (255, 255, 255)
 INK = (40, 28, 24)
+
+
+# ---------------------------------------------------------------- text
+
+GLYPHS = {
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+    "G": ("01110", "10001", "10000", "10111", "10001", "10001", "01111"),
+    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "I": ("01110", "00100", "00100", "00100", "00100", "00100", "01110"),
+    "J": ("00111", "00010", "00010", "00010", "00010", "10010", "01100"),
+    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "W": ("10001", "10001", "10001", "10101", "10101", "10101", "01010"),
+    ".": ("00000", "00000", "00000", "00000", "00000", "01100", "01100"),
+    " ": ("00000",) * 7,
+}
+
+
+def text_width(s, scale):
+    return len(s) * 6 * scale - scale
+
+
+def draw_text(s, cx, y, scale, colour):
+    x = cx - text_width(s, scale) // 2
+    for ch in s:
+        glyph = GLYPHS[ch]
+        for row in range(7):
+            for col in range(5):
+                if glyph[row][col] == "1":
+                    rect(x + col * scale, y + row * scale,
+                         x + (col + 1) * scale - 1, y + (row + 1) * scale - 1,
+                         colour)
+        x += 6 * scale
 
 
 # ---------------------------------------------------------------- scene
 
 def background():
-    # Wall: gentle vertical gradient in bands.
-    for y in range(0, 700):
-        t = y / 700.0
+    for y in range(0, 748):
+        t = y / 748.0
         colour = tuple(int(WALL_TOP[i] + (WALL_BOT[i] - WALL_TOP[i]) * t)
                        for i in range(3))
         _span(y, 0, W - 1, colour)
-    rect(0, 700, W - 1, H - 1, WALL_BOT)
+    rect(0, 748, W - 1, H - 1, FLOOR)
+    for y in (812, 884, 956):
+        rect(0, y, W - 1, y + 5, FLOOR_DK)
+    rect(0, 742, W - 1, 750, (52, 110, 78))
 
-    # Christmas tree silhouettes at both edges.
-    for cx, flip in ((86, 1), (938, -1)):
-        for tier, (ty, half) in enumerate(((150, 62), (270, 92), (410, 122))):
-            polygon([(cx, ty), (cx - half, ty + 190), (cx + half, ty + 190)],
-                    TREE if tier % 2 == 0 else TREE_LT)
-        rect(cx - 14, 590, cx + 14, 660, (92, 58, 34))
-        for i, (ox, oy) in enumerate(((-30, 250), (34, 300), (-52, 390),
-                                      (48, 440), (-20, 500), (66, 540),
-                                      (-78, 560))):
-            circle(cx + ox * flip, oy, 11, RED if i % 2 else GOLD)
-            circle(cx + ox * flip - 3, oy - 3, 3, WHITE)
+    # A Christmas tree squeezed into the top-right corner.
+    cx = 952
+    for tier, (ty, half) in enumerate(((96, 58), (196, 86), (308, 112))):
+        polygon([(cx, ty), (cx - half, ty + 168), (cx + half, ty + 168)],
+                TREE if tier % 2 == 0 else TREE_LT)
+    for i, (ox, oy) in enumerate(((-24, 210), (30, 252), (-46, 330),
+                                  (42, 376), (-14, 428))):
+        circle(cx + ox, oy, 11, RED if i % 2 else GOLD)
+        circle(cx + ox - 3, oy - 3, 3, WHITE)
+    # Star.
+    polygon([(cx, 52), (cx + 10, 78), (cx + 36, 80), (cx + 16, 96),
+             (cx + 22, 122), (cx, 106), (cx - 22, 122), (cx - 16, 96),
+             (cx - 36, 80), (cx - 10, 78)], GOLD)
 
-    # Garland swags across the top, with baubles and warm lights.
-    for swag in range(3):
-        x_start = -40 + swag * 360
-        for i in range(25):
-            t = i / 24.0
-            x = x_start + t * 400
-            y = 26 + math.sin(t * math.pi) * 74
-            circle(x, y, 27, GARLAND)
-            circle(x - 8, y - 8, 15, TREE_LT)
-        for i in range(7):
-            t = (i + 0.5) / 7.0
-            x = x_start + t * 400
-            y = 40 + math.sin(t * math.pi) * 74
-            circle(x, y, 12, RED if i % 2 else GOLD)
-            circle(x - 4, y - 4, 4, WHITE)
-    for x, y in ((210, 170), (820, 160), (150, 640), (880, 640)):
-        circle(x, y, 7, (255, 214, 130))
+    # Warm fairy lights strung behind the table.
+    for i in range(9):
+        x = 560 + i * 52
+        y = 150 + int(math.sin(i / 8.0 * math.pi) * 46)
+        circle(x, y, 8, (255, 214, 130))
+        circle(x - 2, y - 2, 3, WHITE)
 
 
-def drumstick_behind_ear():
-    # The evidence stashed behind the viewer's-right ear: bone first,
-    # then the meat, then the ear will cover the join.
-    thick_line(758, 246, 838, 138, 26, BONE)
-    circle(846, 128, 20, BONE)
-    circle(822, 116, 18, BONE)
-    rot_ellipse(782, 214, 52, 78, -34, (150, 82, 40))
-    rot_ellipse(766, 196, 26, 44, -34, (186, 112, 58))
-    ellipse(748, 172, 10, 18, (224, 160, 102))
+def table_and_cloth():
+    # Table legs and apron, mostly hidden behind the pulled cloth.
+    rect(612, 540, 652, 902, WOOD_DK)
+    rect(928, 520, 968, 902, WOOD_DK)
+    polygon([(560, 520), (1000, 492), (1000, 556), (560, 592)], WOOD)
+    ellipse(800, 912, 300, 26, (90, 58, 36))
+
+    # The tablecloth: one sheet narrowing from the tabletop down to
+    # the corner clamped in the dog's teeth at about (478, 596).
+    polygon([(478, 596), (648, 468), (1002, 436), (1002, 548),
+             (724, 578), (500, 648)], CLOTH_SH)
+    polygon([(478, 588), (648, 458), (1002, 428), (1002, 534),
+             (724, 564), (498, 636)], CLOTH)
+    # Red checks stretched along the pull, kept sparse so the sheet
+    # reads as cloth under tension, not a ladder.
+    soft_check = (212, 96, 96)
+    for t in (0.34, 0.62, 0.88):
+        x_top = 648 + (1002 - 648) * t
+        y_top = 458 + (428 - 458) * t
+        x_bot = 724 + (1002 - 724) * t
+        y_bot = 564 + (534 - 564) * t
+        thick_line(x_top, y_top, x_bot, y_bot, 8, soft_check)
+    thick_line(540, 566, 990, 456, 8, soft_check)
+    thick_line(560, 618, 990, 516, 8, soft_check)
+    # The far side of the cloth still hangs over the table edge,
+    # which is what makes the pulled sheet read as a tablecloth.
+    polygon([(724, 564), (1002, 534), (1002, 648), (918, 626),
+             (838, 652), (758, 628)], CLOTH)
+    polyline([(758, 614), (838, 638), (918, 612), (1002, 634)],
+             9, soft_check)
+    for x in (806, 886, 958):
+        thick_line(x, 548, x - 6, 626, 6, CLOTH_SH)
+    # Tension creases radiating from the teeth.
+    for x2, y2 in ((700, 470), (760, 520), (690, 556)):
+        thick_line(492, 596, x2, y2, 6, CLOTH_SH)
+
+
+def sliding_dinner():
+    # Stack of plates already sliding off the near edge.
+    for i, (cx, cy) in enumerate(((622, 470), (606, 452), (590, 434))):
+        ellipse(cx, cy, 74, 22, PLATE_SH)
+        ellipse(cx, cy - 5, 74, 22, PLATE)
+        ellipse(cx, cy - 6, 50, 14, (238, 240, 236))
+
+    # The turkey platter, tilted and on the move.
+    rot_ellipse(822, 432, 172, 50, -15, PLATE_SH)
+    rot_ellipse(822, 424, 172, 50, -15, PLATE)
+    rot_ellipse(822, 422, 138, 38, -15, (238, 240, 236))
+    # Roast turkey riding it down.
+    rot_ellipse(828, 378, 128, 80, -15, TURKEY_DK)
+    rot_ellipse(828, 370, 128, 80, -15, TURKEY)
+    rot_ellipse(800, 342, 76, 42, -15, TURKEY_LT)
+    ellipse(772, 330, 34, 16, (224, 160, 102))
+    # Wing crease and drumstick bones poking up.
+    arc(856, 392, 56, 36, 20, 170, 8, TURKEY_DK)
+    for x1, y1, x2, y2 in ((918, 356, 972, 300), (884, 330, 922, 268)):
+        thick_line(x1, y1, x2, y2, 22, BONE)
+        circle(x2 - 8, y2 - 6, 17, BONE)
+        circle(x2 + 12, y2 + 2, 15, BONE)
+    # Garnish sliding off the platter's low edge.
+    for x, y in ((700, 430), (672, 458), (650, 492), (706, 468),
+                 (736, 446), (626, 528)):
+        circle(x, y, 13, PEA)
+        circle(x - 4, y - 4, 4, (150, 205, 110))
+    for x, y, ang in ((686, 500, -30), (742, 478, 16)):
+        rot_ellipse(x, y, 34, 13, ang, CARROT)
+
+    # Mashed-potato bowl tipping over, mash avalanching out.
+    polygon([(636, 548), (740, 524), (724, 584), (652, 596)], PLATE_SH)
+    polygon([(636, 540), (740, 516), (724, 576), (652, 588)], PLATE)
+    ellipse(688, 532, 56, 20, MASH)
+    ellipse(652, 560, 40, 26, MASH)
+
+    # Cranberry sauce bowl sliding toward the far edge.
+    ellipse(946, 500, 58, 24, PLATE_SH)
+    ellipse(946, 492, 58, 24, PLATE)
+    ellipse(946, 490, 44, 16, CRAN)
+
+    # (No motion streaks: the tilt of the platter and the peas
+    # already spilling off its low edge carry the movement.)
+
+
+def floor_wreckage():
+    # What has already landed: broken plate, peas, a roll, sauce.
+    ellipse(640, 902, 120, 26, CRAN)
+    ellipse(612, 894, 60, 14, (206, 64, 84))
+    polygon([(748, 872), (828, 856), (812, 900), (756, 902)], PLATE)
+    polygon([(756, 922), (824, 912), (800, 946), (762, 944)], PLATE_SH)
+    ellipse(880, 884, 52, 30, (222, 168, 96))
+    ellipse(866, 874, 30, 16, (240, 196, 128))
+    for x, y in ((560, 866), (596, 922), (700, 952), (836, 956),
+                 (922, 928), (540, 946)):
+        circle(x, y, 13, PEA)
+        circle(x - 4, y - 4, 4, (150, 205, 110))
+    for x, y in ((668, 856), (884, 956), (578, 896)):
+        circle(x, y, 14, CRAN)
+        circle(x - 5, y - 5, 4, (232, 130, 146))
 
 
 def dog():
-    # Ears, slightly back: long dark flaps angled away from the head.
-    rot_ellipse(282, 372, 66, 178, 16, EAR)
-    rot_ellipse(742, 372, 66, 178, -16, EAR)
-    rot_ellipse(296, 392, 38, 132, 16, (146, 90, 48))
-    rot_ellipse(728, 392, 38, 132, -16, (146, 90, 48))
+    # Tail wagging hard behind the body: it is having a lovely time.
+    arc(108, 800, 92, 120, 120, 250, 30, DOG_DK)
+    arc(96, 786, 92, 120, 140, 235, 10, (255, 240, 205))
+    arc(122, 818, 92, 120, 150, 240, 10, (255, 240, 205))
 
-    # Torso behind the table.
-    ellipse(512, 700, 252, 210, DOG_DK)
-    ellipse(512, 716, 168, 168, DOG)
+    # Sitting body, haunches spread, chest out.
+    ellipse(300, 806, 214, 224, DOG_DK)
+    ellipse(300, 820, 186, 204, DOG)
+    ellipse(300, 852, 118, 150, MUZZLE)
+    ellipse(148, 930, 96, 62, DOG)
+    ellipse(452, 930, 96, 62, DOG)
+    # Front legs planted, paws flat on the floor.
+    rot_ellipse(228, 902, 44, 108, 6, DOG)
+    rot_ellipse(376, 902, 44, 108, -6, DOG)
+    ellipse(218, 992, 58, 28, DOG_LT)
+    ellipse(388, 992, 58, 28, DOG_LT)
+    for x in (196, 222, 366, 392):
+        thick_line(x, 978, x, 1000, 6, DOG_DK)
 
-    # Huge head: expression first.
-    ellipse(512, 366, 244, 218, DOG)
-    ellipse(512, 300, 206, 158, (226, 172, 108))
-    # Cheek blush of embarrassment.
-    ellipse(330, 452, 44, 26, (226, 150, 104))
-    ellipse(694, 452, 44, 26, (226, 150, 104))
+    # Ears pinned back in alarm.
+    rot_ellipse(112, 430, 62, 176, 18, EAR)
+    rot_ellipse(508, 430, 62, 176, -18, EAR)
+    rot_ellipse(126, 452, 36, 130, 18, (146, 90, 48))
+    rot_ellipse(494, 452, 36, 130, -18, (146, 90, 48))
 
-    # Muzzle.
-    ellipse(512, 474, 136, 88, MUZZLE)
-    ellipse(512, 440, 46, 30, NOSE)
-    ellipse(496, 430, 15, 9, (120, 96, 88))
+    # The huge innocent head.
+    ellipse(310, 428, 228, 210, DOG)
+    ellipse(310, 362, 192, 150, DOG_LT)
+    ellipse(140, 516, 42, 25, (228, 152, 104))
+    ellipse(480, 516, 42, 25, (228, 152, 104))
 
-    # The gravy moustache: glossy, symmetrical, perfectly centred.
-    rot_ellipse(456, 496, 64, 21, -16, GRAVY)
-    rot_ellipse(568, 496, 64, 21, 16, GRAVY)
-    rot_ellipse(452, 488, 36, 8, -16, GRAVY_LT)
-    rot_ellipse(572, 488, 36, 8, 16, GRAVY_LT)
-    ellipse(438, 484, 12, 5, (226, 178, 128))
-    ellipse(586, 484, 12, 5, (226, 178, 128))
+    # Muzzle pushed toward the cloth corner it is holding.
+    ellipse(356, 548, 132, 86, MUZZLE)
+    ellipse(408, 508, 48, 32, NOSE)
+    ellipse(392, 497, 16, 9, (120, 96, 88))
+    thick_line(408, 538, 430, 576, 7, (146, 104, 70))
 
-    # Stiff, polite little smile peeking out under the moustache.
-    arc(512, 512, 58, 34, 25, 155, 9, INK)
-    thick_line(512, 470, 512, 512, 7, (146, 104, 70))
-
-    # Wide innocent eyes, pupils slid sideways (not at the viewer).
-    for cx in (416, 608):
-        ellipse(cx, 332, 58, 68, WHITE)
-        ellipse(cx, 332, 58, 68, WHITE)
-        circle(cx - 26, 340, 24, INK)
-        circle(cx - 34, 330, 8, WHITE)
-        arc(cx, 322, 58, 68, 180, 360, 7, DOG_DK)
-    # Raised, worried brows.
-    arc(416, 268, 62, 34, 195, 340, 11, EAR)
-    arc(608, 268, 62, 34, 200, 345, 11, EAR)
-    # Forehead worry creases.
-    arc(512, 226, 70, 26, 200, 340, 6, DOG_DK)
-
-
-def bib_and_bowtie():
-    # White napkin bib tucked in at the neck, draped over the chest.
-    polygon([(398, 548), (626, 548), (668, 748), (356, 748)], (216, 202, 178))
-    polygon([(406, 544), (618, 544), (656, 738), (368, 738)], CREAM)
-    # Red checked trim along the bottom edge.
-    for i in range(7):
-        x = 386 + i * 38
-        polygon([(x, 700), (x + 20, 700), (x + 22, 730), (x + 2, 730)], RED)
-    # Soft fold lines.
-    thick_line(452, 566, 436, 700, 6, (228, 216, 192))
-    thick_line(572, 566, 588, 700, 6, (228, 216, 192))
-    thick_line(512, 640, 512, 700, 6, (228, 216, 192))
-
-    # The gravy bowtie: two glossy wings and a knot, dead centre.
-    polygon([(512, 606), (424, 564), (424, 648)], GRAVY)
-    polygon([(512, 606), (600, 564), (600, 648)], GRAVY)
-    polygon([(506, 600), (440, 578), (440, 606)], GRAVY_LT)
-    polygon([(518, 600), (584, 578), (584, 606)], GRAVY_LT)
-    circle(512, 606, 27, GRAVY)
-    ellipse(502, 594, 10, 7, (226, 178, 128))
-    ellipse(448, 586, 16, 6, (226, 178, 128))
-    ellipse(576, 586, 16, 6, (226, 178, 128))
-    # One drip escaping down the bib.
-    thick_line(512, 630, 512, 662, 10, GRAVY)
-    circle(512, 668, 9, GRAVY)
+    # Wide eyes rolled up toward the viewer: who, me?
+    for cx in (222, 398):
+        ellipse(cx, 392, 56, 66, WHITE)
+        circle(cx - 6, 368, 25, INK)
+        circle(cx - 15, 357, 9, WHITE)
+        arc(cx, 384, 56, 66, 180, 360, 7, DOG_DK)
+    # Brows raised as high as they go.
+    arc(222, 318, 60, 34, 195, 340, 12, EAR)
+    arc(398, 318, 60, 34, 200, 345, 12, EAR)
+    arc(310, 282, 72, 26, 200, 340, 6, DOG_DK)
 
 
-def table():
-    # Tablecloth in perspective, red runner down the middle.
-    polygon([(30, 668), (994, 668), (1024, 1024), (0, 1024)], CLOTH_SH)
-    polygon([(44, 660), (980, 660), (1010, 1010), (14, 1010)], CLOTH)
-    polygon([(402, 660), (622, 660), (712, 1010), (312, 1010)], RUNNER)
-    polygon([(402, 660), (622, 660), (640, 730), (384, 730)], (188, 52, 56))
-    # Cloth creases.
-    thick_line(120, 700, 84, 980, 7, CLOTH_SH)
-    thick_line(904, 700, 940, 980, 7, CLOTH_SH)
+def grip_and_paw():
+    # The cloth corner redrawn over the muzzle, clamped in the teeth:
+    # a clear white sheet with a red border, bitten hard.
+    polygon([(496, 580), (604, 526), (616, 612), (522, 652)], CLOTH_SH)
+    polygon([(496, 572), (604, 518), (616, 604), (522, 644)], CLOTH)
+    thick_line(512, 556, 606, 528, 9, CHECK)
+    thick_line(528, 628, 612, 594, 9, CHECK)
+    # Upper teeth biting down over the cloth, lower lip under it.
+    for x in (478, 508, 538):
+        polygon([(x, 566), (x + 26, 562), (x + 13, 600)], WHITE)
+    arc(508, 598, 54, 30, 15, 150, 9, INK)
+
+    # One paw raised in a shrug: not me, officer.
+    rot_ellipse(540, 806, 40, 96, -32, DOG)
+    ellipse(584, 724, 56, 62, DOG_LT)
+    for dx, dy in ((-30, -34), (0, -44), (30, -34)):
+        circle(584 + dx, 724 + dy, 17, DOG_LT)
+    ellipse(584, 740, 19, 15, (196, 120, 108))
+    for dx, dy in ((-30, -4), (0, -12), (30, -4)):
+        ellipse(584 + dx, 724 + dy, 8, 11, (196, 120, 108))
 
 
-def spill(cx, cy, rx, ry):
-    ellipse(cx, cy, rx, ry, GRAVY)
-    ellipse(cx - rx * 0.3, cy - ry * 0.35, rx * 0.42, ry * 0.4, GRAVY_LT)
-    ellipse(cx - rx * 0.45, cy - ry * 0.45, rx * 0.16, ry * 0.18,
-            (226, 178, 128))
-
-
-def carcass():
-    # Picked-clean turkey carcass on a platter, viewer's left.
-    ellipse(186, 826, 168, 58, PLATE_SH)
-    ellipse(186, 816, 168, 58, PLATE)
-    ellipse(186, 814, 128, 42, (236, 234, 226))
-    spill(120, 838, 52, 16)
-    # Bare ribcage: pale arcs over a picked-over body.  Bones get a
-    # tan under-stroke first so they do not wash out on the cloth.
-    ellipse(190, 782, 104, 52, (232, 214, 188))
-    ellipse(190, 774, 88, 40, (214, 188, 154))
-    for dx in (-64, -34, 0, 34, 64):
-        arc(190 + dx, 792, 20, 48, 180, 360, 15, (196, 170, 132))
-        arc(190 + dx, 792, 20, 48, 180, 360, 9, BONE)
-    thick_line(100, 786, 282, 786, 16, (196, 170, 132))
-    thick_line(100, 786, 282, 786, 10, BONE)
-    # Remaining scraps of meat.
-    ellipse(140, 758, 34, 18, (166, 102, 54))
-    ellipse(238, 762, 28, 15, (150, 86, 44))
-    # Drumstick bones poking out, knobs and all.
-    for x1, y1, x2, y2 in ((112, 756, 58, 696), (268, 756, 322, 700)):
-        thick_line(x1, y1, x2, y2, 24, (196, 170, 132))
-        thick_line(x1, y1, x2, y2, 16, BONE)
-    for cx, cy, r in ((52, 688, 19), (76, 682, 17), (330, 692, 19),
-                      (306, 684, 17)):
-        circle(cx, cy, r, (196, 170, 132))
-        circle(cx, cy, r - 5, BONE)
-    # A wishbone, pulled and discarded.
-    polyline([(186, 728), (168, 690), (156, 666)], 14, (196, 170, 132))
-    polyline([(186, 728), (206, 690), (220, 668)], 14, (196, 170, 132))
-    polyline([(186, 728), (168, 690), (156, 666)], 8, BONE)
-    polyline([(186, 728), (206, 690), (220, 668)], 8, BONE)
-
-
-def gravy_boat():
-    # Toppled gravy boat, viewer's right, still pouring.
-    spill(826, 856, 150, 44)
-    spill(716, 894, 74, 24)
-    rot_ellipse(844, 784, 104, 52, 24, PLATE_SH)
-    rot_ellipse(844, 776, 104, 52, 24, PLATE)
-    rot_ellipse(838, 770, 76, 34, 24, GRAVY)
-    rot_ellipse(820, 760, 40, 16, 24, GRAVY_LT)
-    # Spout and handle: the handle is a proper loop, outlined so it
-    # separates from the cloth, and the boat's foot kicks up behind.
-    polygon([(748, 736), (696, 712), (742, 776)], PLATE)
-    polygon([(748, 736), (696, 712), (724, 748)], PLATE_SH)
-    arc(942, 754, 44, 54, -80, 115, 22, PLATE_SH)
-    arc(942, 754, 44, 54, -80, 115, 13, PLATE)
-    # The pour, frozen mid-glug: a wavy ribbon, not a stick.
-    polyline([(716, 730), (704, 770), (714, 806), (700, 838)], 20, GRAVY)
-    circle(698, 846, 20, GRAVY)
-    polyline([(712, 744), (704, 776), (710, 804)], 7, GRAVY_LT)
-
-
-def pawprint(cx, cy, scale, angle_deg):
-    a = math.radians(angle_deg)
-    ca, sa = math.cos(a), math.sin(a)
-
-    def place(dx, dy):
-        return cx + (dx * ca - dy * sa) * scale, cy + (dx * sa + dy * ca) * scale
-
-    px, py = place(0, 10)
-    rot_ellipse(px, py, 22 * scale, 17 * scale, angle_deg, GRAVY)
-    for dx, dy in ((-24, -12), (0, -20), (24, -12)):
-        tx, ty = place(dx, dy)
-        rot_ellipse(tx, ty, 9 * scale, 13 * scale, angle_deg, GRAVY)
-
-
-def scattered_food():
-    peas = [(96, 918), (150, 952), (330, 918), (376, 956), (668, 934),
-            (902, 948), (946, 902), (286, 872), (742, 962), (64, 872)]
-    for x, y in peas:
-        circle(x, y, 13, PEA)
-        circle(x - 4, y - 4, 4, (150, 205, 110))
-    carrots = [(238, 928, -24), (620, 902, 18), (866, 918, -14),
-               (410, 972, 30), (120, 982, 12)]
-    for x, y, ang in carrots:
-        rot_ellipse(x, y, 34, 13, ang, CARROT)
-        rot_ellipse(x - 8, y - 3, 18, 5, ang, (248, 160, 84))
-    for x, y in ((196, 896), (452, 928), (578, 962), (788, 922),
-                 (922, 976), (352, 986), (700, 868)):
-        circle(x, y, 14, CRAN)
-        circle(x - 5, y - 5, 4, (232, 130, 146))
-    # A lone sprout, uneaten on principle.
-    circle(300, 952, 20, (104, 166, 78))
-    arc(300, 952, 14, 14, 0, 360, 5, (74, 128, 54))
-    arc(300, 952, 7, 7, 0, 360, 4, (74, 128, 54))
-
-
-def plate_and_paws():
-    # Pawprints in spilled sauce, trailing across the bare cloth in
-    # the foreground and up towards the dog's folded paws.  Kept clear
-    # of the plate and the big spill so the trail actually reads.
-    pawprint(168, 966, 1.0, 34)
-    pawprint(258, 926, 0.95, 26)
-    pawprint(318, 866, 0.9, 38)
-    pawprint(362, 794, 0.85, 28)
-
-    # The perfectly clean, empty plate.  Not a crumb.  Suspicious.
-    ellipse(512, 866, 196, 74, (196, 190, 178))
-    ellipse(512, 856, 196, 74, PLATE)
-    ellipse(512, 854, 148, 52, (238, 240, 236))
-    ellipse(512, 852, 140, 48, PLATE)
-    arc(512, 852, 168, 62, 190, 320, 6, (255, 255, 255))
-    ellipse(448, 830, 42, 10, WHITE)
-
-    # Paws folded politely on the table edge, one over the other:
-    # a darker underside for separation, toe bumps along the front
-    # edge, and short toe grooves so they read as paws, not bread.
-    rot_ellipse(440, 730, 72, 38, 16, (140, 88, 44))
-    rot_ellipse(584, 730, 72, 38, -16, (140, 88, 44))
-    rot_ellipse(446, 720, 66, 34, 16, DOG)
-    rot_ellipse(578, 720, 66, 34, -16, DOG)
-    for cx, cy in ((398, 738), (436, 748), (474, 746),
-                   (550, 746), (588, 748), (626, 738)):
-        circle(cx, cy, 17, DOG)
-    for x in (417, 455, 569, 607):
-        thick_line(x, 736, x, 756, 6, DOG_DK)
-    # A tell-tale gravy smear on one paw, wiped across the toes.
-    rot_ellipse(600, 736, 24, 9, -16, GRAVY)
-    rot_ellipse(592, 732, 10, 4, -16, GRAVY_LT)
+def speech_bubble():
+    # The alibi, in the dog's own words.
+    ellipse(292, 104, 272, 86, INK)
+    ellipse(292, 98, 272, 86, WHITE)
+    polygon([(330, 168), (398, 158), (356, 238)], INK)
+    polygon([(334, 162), (392, 153), (356, 226)], WHITE)
+    draw_text("I WAS JUST", 292, 44, 4, INK)
+    draw_text("STRAIGHTENING IT.", 292, 96, 4, INK)
 
 
 def draw():
     background()
-    drumstick_behind_ear()
+    table_and_cloth()
+    sliding_dinner()
+    floor_wreckage()
     dog()
-    bib_and_bowtie()
-    table()
-    # The bib hem and bowtie sit above the table's back edge; redraw
-    # the drip so the table does not swallow it.
-    carcass()
-    gravy_boat()
-    scattered_food()
-    plate_and_paws()
+    grip_and_paw()
+    speech_bubble()
 
 
 # ---------------------------------------------------------------- output
@@ -482,7 +455,6 @@ def main():
     assert len(png) <= 1024 * 1024, "image must be at most 1 MiB"
 
     written = []
-    # Preferred destination in the scoring environment.
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.png", "wb") as fh:
@@ -490,7 +462,6 @@ def main():
         written.append("/output/entry.png")
     except OSError:
         pass
-    # Always leave a local copy too, so running in the repo just works.
     os.makedirs("output", exist_ok=True)
     with open(os.path.join("output", "entry.png"), "wb") as fh:
         fh.write(png)
