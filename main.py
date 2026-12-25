@@ -175,6 +175,18 @@ def save(path):
 if __name__ == "__main__":
     draw()
     here = os.path.dirname(os.path.abspath(__file__))
-    save(os.path.join(here, "output", "entry.png"))
-    if os.path.isdir("/output") and os.access("/output", os.W_OK):
-        save("/output/entry.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    saved = False
+    if os.path.isdir(out_dir):
+        try:
+            save(os.path.join(out_dir, "entry.png"))
+            saved = True
+        except OSError:
+            pass
+    try:
+        save(os.path.join(here, "output", "entry.png"))
+        saved = True
+    except OSError:
+        pass
+    if not saved:
+        save(os.path.join(os.getcwd(), "entry.png"))
